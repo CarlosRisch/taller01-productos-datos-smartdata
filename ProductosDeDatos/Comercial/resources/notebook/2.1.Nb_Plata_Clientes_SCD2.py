@@ -174,7 +174,3 @@ display(spark.sql(f"""
          (SELECT sum(FilasDescartadas) FROM {TABLA_CONTROL} WHERE Tabla = '{ENTIDAD}') AS Descartadas
   FROM {TABLA_PLATA}
 """))
-
-# COMMAND ----------
-
-display(spark.sql(f"SELECT ClienteId, Ciudad, FechaInicio, FechaFin, EsActual FROM {TABLA_PLATA} WHERE ClienteId IN ('C004','C006') ORDER BY ClienteId, FechaInicio"))
