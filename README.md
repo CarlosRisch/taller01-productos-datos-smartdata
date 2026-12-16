@@ -41,8 +41,14 @@ Ingeniería de Datos e IA con Databricks (19 ed.). Dos productos de datos con ar
 
 | Entregable | Estado |
 |---|---|
-| URL del repositorio | Listo |
-| Capturas de Job_Comercial (tareas, trigger y ejecución exitosa) | En proceso |
-| Captura de la validación 3.8 | En proceso |
+| URL del repositorio | Completado |
+| Capturas de Job_Comercial (tareas, trigger y ejecución exitosa) | Completado |
+| Captura de la validación 3.8 | Completado |
 | Capturas de Job_Telemetria (tareas, trigger y ejecución exitosa) | En proceso |
 | Captura de la validación 4.7 | En proceso |
+
+## Puntos extra (Comercial)
+
+- **taskValues + If/else:** `1.Nb_Bronce_Comercial` publica `archivos_cargados`; la tarea `Hay_Archivos_Nuevos` de `Job_Comercial` salta plata y oro si no llegó ningún archivo.
+- **Reinicio:** `9.Nb_Reiniciar_Comercial` con widgets `alcance` (oro, plata, bronce, todo) y `confirmar = SI`.
+- **Dashboard AI/BI:** `ProductosDeDatos/Comercial/resources/dashboard/Dashboard_Comercial` sobre las tablas de oro.
