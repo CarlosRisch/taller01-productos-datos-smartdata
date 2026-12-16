@@ -6,7 +6,7 @@
 # MAGIC %md
 # MAGIC # 1 · Bronce Comercial (COPY INTO)
 # MAGIC
-# MAGIC **Qué hace:** carga los CSV nuevos del volumen a bronce con `COPY INTO`. Guarda el dato como llega (nombres originales, todo como texto) y agrega `_archivo` y `_fecha_ingesta`.
+# MAGIC Carga los CSV nuevos del volumen a bronce con `COPY INTO`. Guarda el dato como llega (nombres originales, todo como texto) y agrega `_archivo` y `_fecha_ingesta`.
 # MAGIC
 # MAGIC **Lee:** `/Volumes/<catalogo>/landing/<volumen>/{clientes,productos,ventas}/*.csv`
 # MAGIC

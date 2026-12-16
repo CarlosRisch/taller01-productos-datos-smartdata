@@ -1,0 +1,451 @@
+{
+  "datasets": [
+    {
+      "name": "92b3c1a8",
+      "displayName": "ds_diarias",
+      "queryLines": [
+        "SELECT * FROM comercial.oro.ventas_diarias"
+      ]
+    },
+    {
+      "name": "88fc1dc1",
+      "displayName": "ds_ciudades",
+      "queryLines": [
+        "SELECT * FROM comercial.oro.ventas_por_ciudad"
+      ]
+    },
+    {
+      "name": "ffe96683",
+      "displayName": "ds_productos",
+      "queryLines": [
+        "SELECT * FROM comercial.oro.ranking_productos"
+      ]
+    },
+    {
+      "name": "3f86f774",
+      "displayName": "ds_clientes",
+      "queryLines": [
+        "SELECT * FROM comercial.oro.clientes_top WHERE PuestoEnCiudad = 1"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "ddc079a3",
+      "displayName": "Resumen Comercial",
+      "layout": [
+        {
+          "widget": {
+            "name": "monto-total",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "92b3c1a8",
+                  "fields": [
+                    {
+                      "name": "sum(MontoTotal)",
+                      "expression": "SUM(`MontoTotal`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Monto total",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(MontoTotal)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 0,
+            "width": 5,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "numero-de-ventas",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "92b3c1a8",
+                  "fields": [
+                    {
+                      "name": "sum(NumeroVentas)",
+                      "expression": "SUM(`NumeroVentas`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Ventas",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(NumeroVentas)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 5,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "monto-por-dia",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "92b3c1a8",
+                  "fields": [
+                    {
+                      "name": "daily(Fecha)",
+                      "expression": "DATE_TRUNC(\"DAY\", `Fecha`)"
+                    },
+                    {
+                      "name": "sum(MontoTotal)",
+                      "expression": "SUM(`MontoTotal`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Monto por día",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "daily(Fecha)",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(MontoTotal)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "monto-acumulado",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "92b3c1a8",
+                  "fields": [
+                    {
+                      "name": "daily(Fecha)",
+                      "expression": "DATE_TRUNC(\"DAY\", `Fecha`)"
+                    },
+                    {
+                      "name": "sum(MontoAcumulado)",
+                      "expression": "SUM(`MontoAcumulado`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Monto Acumulado",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "daily(Fecha)",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(MontoAcumulado)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "ventas-por-ciudad",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "88fc1dc1",
+                  "fields": [
+                    {
+                      "name": "Ciudad",
+                      "expression": "`Ciudad`"
+                    },
+                    {
+                      "name": "sum(Monto)",
+                      "expression": "SUM(`Monto`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Ventas por Ciudad",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Ciudad",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(Monto)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "monto-por-producto",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ffe96683",
+                  "fields": [
+                    {
+                      "name": "Nombre",
+                      "expression": "`Nombre`"
+                    },
+                    {
+                      "name": "sum(Monto)",
+                      "expression": "SUM(`Monto`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Monto por Producto",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Nombre",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(Monto)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 8,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "mejor-cliente-por-ciudad",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3f86f774",
+                  "fields": [
+                    {
+                      "name": "Ciudad",
+                      "expression": "`Ciudad`"
+                    },
+                    {
+                      "name": "Nombre",
+                      "expression": "`Nombre`"
+                    },
+                    {
+                      "name": "Segmento",
+                      "expression": "`Segmento`"
+                    },
+                    {
+                      "name": "Compras",
+                      "expression": "`Compras`"
+                    },
+                    {
+                      "name": "Monto",
+                      "expression": "`Monto`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Mejor Cliente por Ciudad",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "Ciudad"
+                  },
+                  {
+                    "fieldName": "Nombre"
+                  },
+                  {
+                    "fieldName": "Segmento"
+                  },
+                  {
+                    "fieldName": "Compras"
+                  },
+                  {
+                    "fieldName": "Monto"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 14,
+            "width": 12,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
