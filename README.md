@@ -50,6 +50,7 @@ Ingeniería de Datos e IA con Databricks (19 ed.). Dos productos de datos con ar
 1. Ejecutar `0.Nb_Configuracion` (catálogo `comercial`, volumen `archivos`).
 2. Por cada día, del 20261101 al 20261110: subir `clientes_`, `productos_` y `ventas_` del día a su carpeta en `/Volumes/comercial/landing/archivos/` y ejecutar `Job_Comercial` (programado cada 24 h).
 3. Validación 3.8: última celda de `3.Nb_Oro_Comercial`.
+4. Pausar el trigger al terminar al terminar las pruebas.
 
 ### Telemetría (real time)
 1. Ejecutar `0.Nb_Configuracion` (catálogo `telemetria`).
@@ -58,10 +59,10 @@ Ingeniería de Datos e IA con Databricks (19 ed.). Dos productos de datos con ar
 4. Pausar el trigger al terminar.
 
 ## Diseño
-- **Idempotencia en todas las capas:** COPY INTO y checkpoints en bronce; marca de agua (`plata.control_procesamiento`) y MERGE por llave en plata; CREATE OR REPLACE en oro.
-- **SCD2 con un solo MERGE** (patrón de fuente duplicada) y comparación con `<=>` después de limpiar, para no crear versiones falsas.
-- **Ventas unidas a la versión vigente en la fecha de la venta**, no a la versión actual.
-- **Supuestos:** si un cliente o producto cambia dos veces el mismo día, se guarda el último cambio. En Telemetría, 200 − 160 = 40 filas no llegan a plata: 20 inválidas y 20 duplicadas (dentro del archivo o reenviadas).
+- **Idempotencia en todas las capas**
+- **SCD2 con un solo MERGE**
+- **Ventas unidas a la versión vigente en la fecha de la venta**
+- **Supuestos** si un cliente o producto cambia dos veces el mismo día, se guarda el último cambio. 
 
 ## Entregables
 
